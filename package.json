@@ -3,7 +3,6 @@
   "version": "0.1.0",
   "description": "Author tooling: create, dev, test, validate, publish and doctor for plugins.",
   "license": "Apache-2.0",
-  "private": true,
   "type": "module",
   "engines": {
     "node": ">=24.15.0"

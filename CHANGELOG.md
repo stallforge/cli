@@ -5,6 +5,7 @@
 ### Added
 
 - Repository scaffold.
+- Add create, dev, test, validate, publish and doctor.
 
 ### Migration notes
 

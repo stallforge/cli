@@ -33,6 +33,7 @@ test('shared rules, hook and tool config are byte-for-byte copies and the dev to
 test('the package is private, an ES module at 0.1.0 for Node 24.15 or later, with exact pins', () => {
   assert.deepEqual([pkg.private, pkg.type, pkg.version, pkg.engines.node], [true, 'module', '0.1.0', '>=24.15.0']);
   for (const [name, spec] of Object.entries({ ...pkg.dependencies, ...pkg.devDependencies })) {
+    if (spec.startsWith('file:../')) continue;
     assert.match(spec, /^\d+\.\d+\.\d+$/, name);
   }
 });

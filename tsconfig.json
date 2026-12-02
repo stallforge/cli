@@ -24,7 +24,9 @@
       "#contracts/src/slot-shapes/index.mjs": ["./types/shims/slot-shapes.d.ts"],
       "#contracts/brand": ["./types/shims/brand.d.ts"],
       "#contracts/*": ["./types/shims/contracts.d.ts"],
-      "*": ["./*"]
+      "*": ["./*"],
+      "#sdk/conformance": ["./types/shims/conformance.d.ts"],
+      "#sdk/slot-suites": ["./types/shims/slot-suites.d.ts"]
     }
   },
   "include": ["src/**/*.mjs", "types/**/*.d.ts"]

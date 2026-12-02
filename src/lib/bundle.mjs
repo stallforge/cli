@@ -17,6 +17,7 @@ export const bundleDirName = (manifest) => `${manifest.name}-${manifest.version}
 export const manifestText = (raw) => `${JSON.stringify({ ...raw, entry: BUNDLE_FILES.bundle }, null, 2)}\n`;
 const byText = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 
+/** @param {{ manifest: any, bundle: Uint8Array, manifestBytes: Uint8Array, sourceTag?: string | null }} input */
 export function registryEntry({ manifest, bundle, manifestBytes, sourceTag = null }) {
   return {
     format: BUNDLE_FORMAT,
@@ -36,6 +37,7 @@ export function registryEntry({ manifest, bundle, manifestBytes, sourceTag = nul
 }
 
 // Replaces only outRoot/NAME-VERSION. Nothing is sent anywhere.
+/** @param {{ outRoot: string, raw: any, manifest: any, bundle: Uint8Array, sourceTag?: string | null }} input */
 export function writeBundle({ outRoot, raw, manifest, bundle, sourceTag = null }) {
   const dir = path.join(outRoot, bundleDirName(manifest));
   fs.rmSync(dir, { recursive: true, force: true });

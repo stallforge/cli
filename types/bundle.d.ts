@@ -6,7 +6,7 @@ export declare const BUNDLE_FILES: {
 };
 export declare function sha256(data: string | Uint8Array): string;
 export declare function bundleDirName(manifest: { name: string; version: string }): string;
-export declare function manifestText(raw: Record<string, any>): string;
+export declare function manifestText(raw: Record<string, unknown>): string;
 export interface RegistryEntry {
   format: 1;
   name: string;
@@ -30,7 +30,7 @@ export declare function registryEntry(input: {
 }): RegistryEntry;
 export declare function writeBundle(input: {
   outRoot: string;
-  raw: Record<string, any>;
+  raw: Record<string, unknown>;
   manifest: Record<string, any>;
   bundle: Uint8Array;
   sourceTag?: string | null;

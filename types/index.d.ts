@@ -6,7 +6,7 @@ export interface CommandContext {
 }
 export interface PluginCheck {
   name: string;
-  raw: Record<string, any> | null;
+  raw: Record<string, unknown> | null;
   manifest: Record<string, any> | null;
   errors: string[];
   warnings: string[];
@@ -18,7 +18,7 @@ export declare function run(argv: string[], context?: Partial<CommandContext>): 
 export declare function checkPlugin(dir: string, options?: { builds?: number }): Promise<PluginCheck>;
 export declare function readManifest(dir: string): {
   name: string;
-  raw: Record<string, any> | null;
+  raw: Record<string, unknown> | null;
   manifest: Record<string, any> | null;
   errors: string[];
 };
